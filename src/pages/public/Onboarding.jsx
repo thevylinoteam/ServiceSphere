@@ -49,7 +49,7 @@ export default function Onboarding() {
   return (
     <div className="sf-auth-wrap">
       <div className="sf-auth-card" style={{ maxWidth: 480 }}>
-        <div className="sf-auth-logo"><CalendarCheck2 size={24} />ServiceFlow</div>
+        <div className="sf-auth-logo"><CalendarCheck2 size={24} />ServiceSphere</div>
         <Card padded>
           <h1 className="sf-auth-title">Set up your workspace</h1>
           <p className="sf-auth-sub">Tell us about your business to get started</p>

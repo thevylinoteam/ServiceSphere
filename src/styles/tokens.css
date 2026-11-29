@@ -1,15 +1,15 @@
 :root {
   /* Brand */
-  --sf-brand-50: #f2f6ff;
-  --sf-brand-100: #dde8ff;
-  --sf-brand-200: #b7cdff;
-  --sf-brand-300: #8facff;
-  --sf-brand-400: #5f86ff;
-  --sf-brand-500: #3a63f0;
-  --sf-brand-600: #2c4bd6;
-  --sf-brand-700: #2338a8;
-  --sf-brand-800: #1c2c80;
-  --sf-brand-900: #172358;
+  --sf-brand-50: #eff7f1;
+  --sf-brand-100: #dfefe3;
+  --sf-brand-200: #c3dfca;
+  --sf-brand-300: #a2cbb1;
+  --sf-brand-400: #70ac8a;
+  --sf-brand-500: #287452;
+  --sf-brand-600: #225f43;
+  --sf-brand-700: #194b35;
+  --sf-brand-800: #173e31;
+  --sf-brand-900: #142e2a;
 
   --sf-accent-500: #16b3a3;
   --sf-accent-600: #0f9284;

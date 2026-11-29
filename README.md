@@ -1,4 +1,6 @@
-# ServiceFlow
+# ServiceSphere — VYLINO interactive showcase
+
+Adapted from [ServiceFlow](https://github.com/heno26/serviceflow-business-platform), MIT licensed. Original copyright and licence are retained. This showcase uses fictional local demo data; not a verified production backend.
 
 Appointment scheduling and lightweight business management for service
 businesses (clinics, salons, gyms, training centers, consultants, repair
@@ -12,7 +14,7 @@ Row Level Security, Edge Functions) as the backend.
 
 ## Live Demo
 
-**[Open ServiceFlow Live →](https://heno26.github.io/serviceflow-business-platform/)**
+**[Original upstream demo →](https://heno26.github.io/serviceflow-business-platform/)**
 
 > The hosted portfolio version runs in **Demo Mode** using seeded local data and browser `localStorage`.  
 > The Supabase schema, RLS policies, RPCs, and Edge Function are included in the repository, but the live Supabase backend has not yet been connected and verified against a production project.

@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { CalendarCheck2, ClipboardList, FileText, User, LogOut } from 'lucide-react';
 import { useAuth } from '../../features/auth/AuthContext';
 import './layout.css';
@@ -15,21 +15,21 @@ export function PortalShell() {
 
   async function handleSignOut() {
     await signOut();
-    navigate('/login');
+    navigate('/');
   }
 
   return (
     <div className="sf-flex-col" style={{ minHeight: '100vh' }}>
       <header className="sf-pub-header">
         <div className="sf-container sf-pub-header-inner">
-          <div className="sf-pub-logo"><CalendarCheck2 size={22} />ServiceFlow</div>
+          <Link to="/" className="sf-pub-logo"><CalendarCheck2 size={22} />ServiceSphere</Link>
           <nav className="sf-flex sf-gap-4 sf-items-center">
             {NAV.map((item) => (
               <NavLink key={item.to} to={item.to} end={item.end} className={({ isActive }) => `sf-text-sm ${isActive ? '' : 'sf-muted'}`} style={({ isActive }) => ({ fontWeight: isActive ? 700 : 600, color: isActive ? 'var(--sf-brand-600)' : undefined })}>
                 {item.label}
               </NavLink>
             ))}
-            <button className="sf-btn sf-btn-ghost sf-btn-sm" onClick={handleSignOut}><LogOut size={14} />Sign out</button>
+            <button className="sf-btn sf-btn-ghost sf-btn-sm" onClick={handleSignOut}><LogOut size={14} />Switch role</button>
           </nav>
         </div>
       </header>

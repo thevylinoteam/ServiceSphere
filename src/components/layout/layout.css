@@ -73,3 +73,5 @@
   background: none; border: none; text-align: left; cursor: pointer; color: var(--sf-text);
 }
 .sf-dropdown-item:hover { background: var(--sf-gray-100); }
+
+@media(max-width:900px){.sf-bottom-nav{justify-content:flex-start;overflow-x:auto;gap:6px;padding-inline:8px;scrollbar-width:thin}.sf-bottom-nav-link{flex:0 0 70px;min-height:46px;justify-content:center}.sf-app-topbar{padding-inline:10px}.sf-app-topbar .sf-flex{gap:5px}.sf-business-switcher button span{max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}@media(max-width:600px){.sf-pub-header-inner{height:auto;min-height:64px;flex-wrap:wrap;gap:8px;padding-block:8px}.sf-pub-header-inner nav{flex-wrap:wrap;gap:6px}.sf-dropdown-menu{left:0;right:auto}}
