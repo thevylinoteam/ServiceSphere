@@ -1,63 +1,47 @@
 import { Link } from 'react-router-dom';
-import { CalendarClock, Users, CreditCard, BarChart3, ShieldCheck, Smartphone } from 'lucide-react';
+import { ArrowUpRight, CalendarCheck2, CalendarDays, Users, CreditCard, BarChart3, ShieldCheck, UserRound, Settings, Clock, CheckCircle2 } from 'lucide-react';
 import { PublicHeader, PublicFooter } from '../../components/layout/PublicHeader';
-import { Button } from '../../components/common/Button';
-import { Card } from '../../components/common/Card';
-import { DEMO_MODE } from '../../services';
+import { DEMO_MODE, resetDemoData } from '../../services';
 import './landing.css';
 
-const FEATURES = [
-  { icon: CalendarClock, title: 'Smart scheduling', desc: 'Automatic conflict-free booking with staff availability, buffers, and lead times built in.' },
-  { icon: Users, title: 'Customer records', desc: 'A full history of appointments, notes, and payments for every customer.' },
-  { icon: CreditCard, title: 'Invoicing & payments', desc: 'Generate invoices from appointments and track payments by method.' },
-  { icon: BarChart3, title: 'Reporting', desc: 'Revenue, bookings, staff workload, and completion rates at a glance.' },
-  { icon: ShieldCheck, title: 'Secure by design', desc: 'Role-based access and database-level security keep every workspace isolated.' },
-  { icon: Smartphone, title: 'Works everywhere', desc: 'A responsive interface that works from a phone at the front desk or a laptop in the office.' },
+const roles = [
+  { label:'Business owner', role:'owner', icon:BarChart3, text:'Revenue, calendar, customers, invoices and business settings.' },
+  { label:'Administrator', role:'admin', icon:Settings, text:'Manage services, staff, bookings, payments and reports.' },
+  { label:'Staff member', role:'staff', icon:CalendarDays, text:'Manage appointments and customer records.' },
+  { label:'Customer', role:'customer', icon:UserRound, text:'Explore your bookings, invoices and profile.' },
 ];
-
+const features = [
+  [CalendarDays,'Smarter scheduling','Explore real appointment availability, booking rules and staff calendars.'],
+  [Users,'Customer management','Manage customer histories and appointments in one workspace.'],
+  [CreditCard,'Billing and payments','Create invoices and try simulated payment workflows.'],
+  [BarChart3,'Business intelligence','Explore reports, revenue and team workload.'],
+  [ShieldCheck,'Role-based experiences','See how different roles interact with the business workspace.'],
+  [Clock,'Online bookings','Explore a public service catalogue and complete a sample booking.'],
+];
 export default function Landing() {
-  return (
-    <div className="sf-flex-col" style={{ minHeight: '100vh' }}>
-      <PublicHeader />
-      <main style={{ flex: 1 }}>
-        <section className="sf-hero">
-          <div className="sf-container sf-hero-inner">
-            <h1 className="sf-hero-title">Appointment scheduling that just works</h1>
-            <p className="sf-hero-sub">
-              ServiceFlow helps clinics, salons, gyms, and consultants manage bookings, staff, customers,
-              and payments — all in one place, with no double-bookings, ever.
-            </p>
-            <div className="sf-flex sf-gap-3" style={{ justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link to="/register"><Button size="lg" variant="primary">Start free</Button></Link>
-              <Link to="/b/nova-wellness-studio"><Button size="lg" variant="secondary">View a live demo business</Button></Link>
-            </div>
-            {DEMO_MODE && <p className="sf-text-xs sf-muted sf-mt-4">Running in demo mode — no real backend required to try it out.</p>}
-          </div>
-        </section>
-
-        <section className="sf-container" style={{ padding: '3rem 0' }}>
-          <div className="sf-kpi-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
-            {FEATURES.map((f) => (
-              <Card key={f.title} padded>
-                <f.icon size={26} color="var(--sf-brand-500)" />
-                <h3 className="sf-mt-2" style={{ fontSize: 'var(--sf-fs-md)' }}>{f.title}</h3>
-                <p className="sf-muted sf-text-sm sf-mt-2">{f.desc}</p>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        <section className="sf-container" style={{ padding: '2rem 0 4rem' }}>
-          <Card padded className="sf-flex sf-items-center sf-justify-between" style={{ flexWrap: 'wrap', gap: '1.5rem' }}>
-            <div>
-              <h2 style={{ fontSize: 'var(--sf-fs-lg)' }}>Ready to get organized?</h2>
-              <p className="sf-muted">Create a workspace for your business in under two minutes.</p>
-            </div>
-            <Link to="/register"><Button variant="primary" size="lg">Create your workspace</Button></Link>
-          </Card>
-        </section>
-      </main>
-      <PublicFooter />
-    </div>
-  );
+  return <div className="ss-site">
+    <PublicHeader />
+    <main>
+      <section className="ss-hero"><div className="sf-container ss-hero-grid">
+        <div><div className="ss-eyebrow"><span/> SERVICE BUSINESS SOFTWARE · VYLINO SHOWCASE</div>
+          <h1>Make every<br/>appointment <em>count.</em></h1>
+          <p>From the first booking to the final invoice. Explore a connected digital experience for salons, wellness studios, clinics and service businesses.</p>
+          <div className="ss-actions"><a className="ss-btn ss-primary" href="#explore">Explore the platform <ArrowUpRight size={17}/></a><Link className="ss-btn ss-outline" to="/b/nova-wellness-studio">Try a booking</Link></div>
+          <div className="ss-note"><CheckCircle2 size={17}/> Interactive showcase · fictional records · no real payments</div>
+        </div>
+        <div className="ss-preview" aria-label="Illustration of connected service workflows">
+          <div className="ss-preview-top"><CalendarCheck2 size={24}/><strong>ServiceSphere</strong><span>WORKFLOW PREVIEW</span></div>
+          <div className="ss-preview-body"><p className="ss-kicker">One connected workspace</p><h2>From booking to business.</h2>
+            {[[CalendarDays,'01','Online booking','Explore the customer journey','/b/nova-wellness-studio'],[Users,'02','Customer portal','View bookings and invoices','/login?demo=customer'],[BarChart3,'03','Management CRM','Explore the operational dashboard','/login?demo=owner']].map(([Icon,num,title,desc,to])=><Link className="ss-preview-row" to={to} key={num}><div className="ss-preview-icon"><Icon size={22}/></div><div><small>STEP {num}</small><strong>{title}</strong><p>{desc}</p></div><ArrowUpRight size={18}/></Link>)}
+          </div><div className="ss-preview-foot">Designed to be explored, not just viewed.</div>
+        </div>
+      </div></section>
+      <section className="ss-section sf-container" id="explore"><div className="ss-section-head"><div><p className="ss-kicker">THE LIVE EXPERIENCE</p><h2>Explore every side<br/>of your business.</h2></div><p>Choose a role and use the existing features. Demo accounts use fictional data stored in this browser.</p></div>
+        <div className="ss-role-grid">{roles.map(({label,role,icon:Icon,text})=><article key={role} className="ss-role"><Icon size={27}/><h3>{label}</h3><p>{text}</p><Link className="ss-role-link" to={'/login?demo='+role}>Open demo <ArrowUpRight size={17}/></Link></article>)}</div>
+        {DEMO_MODE && <div className="ss-reset"><p>Demo changes stay in this browser. Do not enter real personal or payment information.</p><button type="button" onClick={()=>{if(window.confirm('Reset all local demo data and sign out?')){resetDemoData();window.location.reload();}}}>Reset demo data</button></div>}
+      </section>
+      <section className="ss-feature-section"><div className="sf-container ss-section"><div className="ss-section-head"><div><p className="ss-kicker">BUILT FOR BUSINESS</p><h2>Less admin.<br/>More service.</h2></div><p>Explore six connected capabilities in the working demonstration.</p></div><div className="ss-features">{features.map(([Icon,title,desc])=><article key={title}><Icon size={24}/><h3>{title}</h3><p>{desc}</p></article>)}</div></div></section>
+      <section className="sf-container ss-section"><div className="ss-cta"><div><p className="ss-kicker">A VYLINO DIGITAL SOLUTION</p><h2>Make it yours.</h2><p>Want your own branded service website and management platform?</p></div><a className="ss-btn ss-primary" href="https://vylino.com/">Discuss your project <ArrowUpRight size={17}/></a></div></section>
+    </main><PublicFooter/>
+  </div>;
 }

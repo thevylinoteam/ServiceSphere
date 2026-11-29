@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   CalendarCheck2, LayoutDashboard, CalendarDays, ClipboardList, Users, Scissors,
   UserCog, FileText, CreditCard, Bell, BarChart3, Settings, LogOut, ChevronDown, Building2, Plus,
@@ -25,13 +25,6 @@ const NAV_ITEMS = [
   { to: '/app/settings', label: 'Settings', icon: Settings, roles: ['owner', 'admin'] },
 ];
 
-const BOTTOM_NAV_ITEMS = [
-  { to: '/app', label: 'Home', icon: LayoutDashboard, end: true },
-  { to: '/app/calendar', label: 'Calendar', icon: CalendarDays },
-  { to: '/app/appointments', label: 'Bookings', icon: ClipboardList },
-  { to: '/app/customers', label: 'Customers', icon: Users },
-  { to: '/app/settings', label: 'Settings', icon: Settings },
-];
 
 export function AppShell() {
   const { profile, signOut } = useAuth();
@@ -44,7 +37,7 @@ export function AppShell() {
 
   async function handleSignOut() {
     await signOut();
-    navigate('/login');
+    navigate('/');
   }
 
   return (
@@ -52,7 +45,7 @@ export function AppShell() {
       <aside className="sf-app-sidebar" aria-label="Primary navigation">
         <div className="sf-app-sidebar-brand">
           <CalendarCheck2 size={22} />
-          ServiceFlow
+          ServiceSphere
         </div>
         <nav className="sf-app-nav">
           {visibleNav.map((item) => (
@@ -71,6 +64,7 @@ export function AppShell() {
           ))}
         </nav>
         <div className="sf-app-sidebar-footer">
+          <Link className="sf-app-nav-link" to="/">Showcase home</Link>
           <button className="sf-app-nav-link" style={{ width: '100%' }} onClick={handleSignOut}>
             <LogOut size={18} /> Sign out
           </button>
@@ -103,6 +97,8 @@ export function AppShell() {
           </div>
 
           <div className="sf-flex sf-items-center sf-gap-3">
+            <Link to="/" className="sf-text-xs">Demo home</Link>
+            <button type="button" className="sf-btn sf-btn-ghost sf-btn-sm" onClick={handleSignOut}>Switch role</button>
             <IconButton label="Notifications" onClick={() => navigate('/app/notifications')} style={{ position: 'relative' }}>
               <Bell size={18} />
               {unread > 0 && <span style={{ position: 'absolute', top: 4, right: 4, width: 8, height: 8, borderRadius: '50%', background: 'var(--sf-danger-500)' }} />}
@@ -117,7 +113,7 @@ export function AppShell() {
       </div>
 
       <nav className="sf-bottom-nav" aria-label="Primary navigation">
-        {BOTTOM_NAV_ITEMS.map((item) => (
+        {visibleNav.map((item) => (
           <NavLink key={item.to} to={item.to} end={item.end} className={({ isActive }) => `sf-bottom-nav-link${isActive ? ' sf-bottom-nav-link-active' : ''}`}>
             <item.icon size={20} />
             {item.label}

@@ -35,7 +35,7 @@ export default function Register() {
   return (
     <div className="sf-auth-wrap">
       <div className="sf-auth-card">
-        <Link to="/" className="sf-auth-logo"><CalendarCheck2 size={24} />ServiceFlow</Link>
+        <Link to="/" className="sf-auth-logo"><CalendarCheck2 size={24} />ServiceSphere</Link>
         <Card padded>
           <h1 className="sf-auth-title">Create your account</h1>
           <p className="sf-auth-sub">Start managing bookings in minutes</p>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CalendarCheck2 } from 'lucide-react';
@@ -17,6 +17,8 @@ export default function Login() {
   const { signIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const [params] = useSearchParams();
+  const selectedRole = params.get('demo');
   const toast = useToast();
   const [submitting, setSubmitting] = useState(false);
   const { register, handleSubmit, formState: { errors }, setValue } = useForm({ resolver: zodResolver(loginSchema) });
@@ -26,7 +28,8 @@ export default function Login() {
     try {
       await signIn(values);
       toast.success('Welcome back!');
-      navigate(location.state?.from?.pathname || '/app', { replace: true });
+      const destination = DEMO_MODE && values.email.toLowerCase() === 'customer@novawellness.demo' ? '/portal' : (location.state?.from?.pathname || '/app');
+      navigate(destination, { replace: true });
     } catch (err) {
       toast.error(toFriendlyError(err));
     } finally {
@@ -38,23 +41,24 @@ export default function Login() {
     const email = { owner: 'owner@novawellness.demo', admin: 'admin@novawellness.demo', staff: 'staff1@novawellness.demo', customer: 'customer@novawellness.demo' }[role];
     setValue('email', email);
     setValue('password', 'demo1234');
+    return onSubmit({ email, password: 'demo1234' });
   }
 
   return (
     <div className="sf-auth-wrap">
       <div className="sf-auth-card">
-        <Link to="/" className="sf-auth-logo"><CalendarCheck2 size={24} />ServiceFlow</Link>
+        <Link to="/" className="sf-auth-logo"><CalendarCheck2 size={24} />ServiceSphere</Link>
         <Card padded>
           <h1 className="sf-auth-title">Sign in</h1>
-          <p className="sf-auth-sub">Welcome back to your workspace</p>
+          <p className="sf-auth-sub">Explore the customer portal or business workspace</p>
 
           {DEMO_MODE && (
             <div className="sf-demo-hint">
-              <strong>Demo mode.</strong> Try an account:{' '}
-              <button type="button" className="sf-chip" style={{ border: 'none', cursor: 'pointer' }} onClick={() => fillDemo('owner')}>Owner</button>{' '}
-              <button type="button" className="sf-chip" style={{ border: 'none', cursor: 'pointer' }} onClick={() => fillDemo('admin')}>Admin</button>{' '}
-              <button type="button" className="sf-chip" style={{ border: 'none', cursor: 'pointer' }} onClick={() => fillDemo('staff')}>Staff</button>{' '}
-              <button type="button" className="sf-chip" style={{ border: 'none', cursor: 'pointer' }} onClick={() => fillDemo('customer')}>Customer</button>
+              <strong>Interactive demo.</strong> Choose a role for one-click access. No real data or payments. Password for manual access: demo1234. {selectedRole && ['owner','admin','staff','customer'].includes(selectedRole) && <p>Selected: {selectedRole}</p>}<br />
+              <button type="button" className="sf-chip" style={{ border: 'none', cursor: 'pointer' }} disabled={submitting} onClick={() => fillDemo('owner')}>Owner</button>{' '}
+              <button type="button" className="sf-chip" style={{ border: 'none', cursor: 'pointer' }} disabled={submitting} onClick={() => fillDemo('admin')}>Admin</button>{' '}
+              <button type="button" className="sf-chip" style={{ border: 'none', cursor: 'pointer' }} disabled={submitting} onClick={() => fillDemo('staff')}>Staff</button>{' '}
+              <button type="button" className="sf-chip" style={{ border: 'none', cursor: 'pointer' }} disabled={submitting} onClick={() => fillDemo('customer')}>Customer</button>
             </div>
           )}
 
