@@ -12,13 +12,15 @@ export function BusinessProvider({ children }) {
   const [memberships, setMemberships] = useState([]);
   const [currentBusinessId, setCurrentBusinessId] = useState(() => localStorage.getItem('sf_current_business_id') || null);
   const [loading, setLoading] = useState(true);
+  const [loadedUserId, setLoadedUserId] = useState(null);
 
   const reload = useCallback(async () => {
-    if (!user) { setMemberships([]); setLoading(false); return; }
+    if (!user) { setMemberships([]); setLoadedUserId(null); setLoading(false); return; }
     setLoading(true);
     try {
       const rows = await businessApi.getMyBusinesses(user.id);
       setMemberships(rows);
+      setLoadedUserId(user.id);
       setCurrentBusinessId((prev) => {
         if (prev && rows.some((r) => r.business.id === prev)) return prev;
         return rows[0]?.business.id || null;
@@ -38,7 +40,7 @@ export function BusinessProvider({ children }) {
 
   const value = {
     memberships,
-    loading: isAuthenticated ? loading : false,
+    loading: isAuthenticated ? loading || loadedUserId !== user?.id : false,
     currentBusiness: current?.business || null,
     currentMembership: current?.membership || null,
     role: current?.membership?.role || null,

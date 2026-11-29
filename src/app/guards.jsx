@@ -32,7 +32,9 @@ export function RoleGuard({ allow, children }) {
 
 export function GuestOnlyRoute() {
   const { isAuthenticated, isLoading, user } = useAuth();
+  const location = useLocation();
   if (isLoading) return <PageSpinner />;
+  if (DEMO_MODE && location.pathname === '/login' && ['owner','admin','staff','customer'].includes(new URLSearchParams(location.search).get('demo'))) return <Outlet />;
   if (isAuthenticated) return <Navigate to={DEMO_MODE && user?.email === "customer@novawellness.demo" ? "/portal" : "/app"} replace />;
   return <Outlet />;
 }

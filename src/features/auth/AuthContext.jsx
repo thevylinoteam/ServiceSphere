@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { queryClient } from '../../app/queryClient';
 import { auth, profileApi } from '../../services';
 
 const AuthContext = createContext(null);
@@ -25,6 +26,7 @@ export function AuthProvider({ children }) {
       if (s?.user) loadProfile(s.user.id);
     });
     const unsubscribe = auth.onAuthStateChange((s) => {
+      queryClient.clear();
       setSession(s || null);
       if (s?.user) loadProfile(s.user.id);
       else setProfile(null);

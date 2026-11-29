@@ -21,7 +21,8 @@ export default function Login() {
   const selectedRole = params.get('demo');
   const toast = useToast();
   const [submitting, setSubmitting] = useState(false);
-  const { register, handleSubmit, formState: { errors }, setValue } = useForm({ resolver: zodResolver(loginSchema) });
+  const demoEmails = { owner: 'owner@novawellness.demo', admin: 'admin@novawellness.demo', staff: 'staff1@novawellness.demo', customer: 'customer@novawellness.demo' };
+  const { register, handleSubmit, formState: { errors }, setValue } = useForm({ resolver: zodResolver(loginSchema), defaultValues: DEMO_MODE && Object.hasOwn(demoEmails, selectedRole) ? { email: demoEmails[selectedRole], password: 'demo1234' } : undefined });
 
   async function onSubmit(values) {
     setSubmitting(true);
@@ -38,7 +39,7 @@ export default function Login() {
   }
 
   function fillDemo(role) {
-    const email = { owner: 'owner@novawellness.demo', admin: 'admin@novawellness.demo', staff: 'staff1@novawellness.demo', customer: 'customer@novawellness.demo' }[role];
+    const email = demoEmails[role];
     setValue('email', email);
     setValue('password', 'demo1234');
     return onSubmit({ email, password: 'demo1234' });
